@@ -25,6 +25,72 @@
             overflow-x: hidden;
         }
 
+        /* Animación de Éxito */
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+        }
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            border-radius: 50%;
+            box-sizing: content-box;
+            border: 4px solid #4CAF50;
+        }
+        .check-icon::before {
+            top: 3px;
+            left: -2px;
+            width: 30px;
+            transform-origin: 100% 50%;
+            border-radius: 100px 0 0 100px;
+        }
+        .check-icon::after {
+            top: 0;
+            left: 30px;
+            width: 60px;
+            transform-origin: 0 50%;
+            border-radius: 0 100px 100px 0;
+            animation: rotate-circle 4.25s ease-in;
+        }
+        .check-icon .icon-line {
+            height: 5px;
+            background-color: #4CAF50;
+            display: block;
+            border-radius: 2px;
+            position: absolute;
+            z-index: 10;
+        }
+        .check-icon .icon-line.line-tip {
+            top: 46px;
+            left: 14px;
+            width: 25px;
+            transform: rotate(45deg);
+            animation: icon-line-tip 0.75s;
+        }
+        .check-icon .icon-line.line-long {
+            top: 38px;
+            right: 8px;
+            width: 47px;
+            transform: rotate(-45deg);
+            animation: icon-line-long 0.75s;
+        }
+
+        @keyframes icon-line-tip {
+            0% { width: 0; left: 1px; top: 19px; }
+            54% { width: 0; left: 1px; top: 19px; }
+            70% { width: 50px; left: -8px; top: 37px; }
+            84% { width: 17px; left: 21px; top: 48px; }
+            100% { width: 25px; left: 14px; top: 46px; }
+        }
+        @keyframes icon-line-long {
+            0% { width: 0; right: 46px; top: 54px; }
+            65% { width: 0; right: 46px; top: 54px; }
+            84% { width: 55px; right: 0px; top: 35px; }
+            100% { width: 47px; right: 8px; top: 38px; }
+        }
+
         .navbar {
             background: rgba(2, 6, 23, 0.8) !important;
             backdrop-filter: blur(15px);
@@ -142,13 +208,153 @@
         }
     </style>
 </head>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN FASHION | Chavs Designs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --bg-dark: #0a0a0a;
+            --card-bg: #151515;
+            --text-secondary: #888;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+
+        .hero-shop {
+            padding: 120px 0 60px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid #222;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .product-image-container {
+            background: #000;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background: #0056b3;
+            box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+        }
+
+        .attributes-section {
+            background: #0f0f0f;
+            padding: 80px 0;
+            margin-top: 60px;
+            border-top: 1px solid #222;
+        }
+
+        .attribute-item svg {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .custom-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: none;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Success Animation Classes */
+        .success-animation {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 20px;
+            stroke-width: 2;
+            stroke: #4bb543;
+            stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px #4bb543;
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 40px #4bb54311; } }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
 <body>
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <div class="bg-primary p-2 rounded-lg" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+                <div class="bg-primary p-2 rounded-lg" style="width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
                     <svg class="text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
                 </div>
                 <span class="fw-black text-white" style="letter-spacing: -1px; font-weight: 800;">URBAN <span class="text-primary">FASHION</span></span>
@@ -178,7 +384,7 @@
             <div class="col-md-6 col-lg-4">
                 <div class="product-card p-3">
                     <div class="product-image-container rounded-4">
-                        <img src="./CyberBlackHoody.png" id="img-hoodie" alt="Cyber Hoodie V1" class="loading-img">
+                        <img src="./CyberBlackHoody.png" id="img-hoodie" alt="Cyber Hoodie V1">
                     </div>
                     <div class="mt-4 px-2 text-center">
                         <h4 class="text-white fw-bold mb-1">Cyber Hoodie V1</h4>
@@ -192,7 +398,7 @@
             <div class="col-md-6 col-lg-4">
                 <div class="product-card p-3">
                     <div class="product-image-container rounded-4">
-                        <img src="./TechPants.png" id="img-pants" alt="Tech Cargo Pants" class="loading-img">
+                        <img src="./TechPants.png" id="img-pants" alt="Tech Cargo Pants">
                     </div>
                     <div class="mt-4 px-2 text-center">
                         <h4 class="text-white fw-bold mb-1">Tech Cargo Pants</h4>
@@ -206,7 +412,7 @@
             <div class="col-md-6 col-lg-4">
                 <div class="product-card p-3">
                     <div class="product-image-container rounded-4">
-                        <img src="./NeonTee.png" id="img-tee" alt="Neon Graphic Tee" class="loading-img">
+                        <img src="./NeonTee.png" id="img-tee" alt="Neon Graphic Tee">
                     </div>
                     <div class="mt-4 px-2 text-center">
                         <h4 class="text-white fw-bold mb-1">Neon Graphic Tee</h4>
@@ -225,17 +431,17 @@
                 <div class="col-md-4 attribute-item">
                     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
                     <h5 class="text-white text-uppercase">Envío Global</h5>
-                    <p>Entregas rápidas a todo el mundo con seguimiento en tiempo real.</p>
+                    <p class="text-secondary">Entregas rápidas a todo el mundo con seguimiento en tiempo real.</p>
                 </div>
                 <div class="col-md-4 attribute-item">
                     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                     <h5 class="text-white text-uppercase">Pago Seguro</h5>
-                    <p>Encriptación de grado militar en cada una de tus transacciones.</p>
+                    <p class="text-secondary">Encriptación de grado militar en cada una de tus transacciones.</p>
                 </div>
                 <div class="col-md-4 attribute-item">
                     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-14 8.38 8.38 0 0 1 3.8.9"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                     <h5 class="text-white text-uppercase">Calidad Premium</h5>
-                    <p>Materiales seleccionados para garantizar durabilidad y comodidad extrema.</p>
+                    <p class="text-secondary">Materiales seleccionados para garantizar durabilidad y comodidad extrema.</p>
                 </div>
             </div>
         </div>
@@ -252,14 +458,31 @@
     <div class="offcanvas offcanvas-end bg-dark text-white border-start border-secondary" tabindex="-1" id="cartPanel">
         <div class="offcanvas-header border-bottom border-secondary p-4">
             <h5 class="offcanvas-title fw-black uppercase">Tu Carrito</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" id="closeCartBtn"></button>
         </div>
         <div class="offcanvas-body p-4">
-            <div id="cart-items-container">
-                <p class="text-muted text-center py-5">Tu carrito está vacío</p>
+            <div id="cart-content">
+                <div id="cart-items-container">
+                    <p class="text-muted text-center py-5">Tu carrito está vacío</p>
+                </div>
+                <div id="cart-footer" class="mt-4 d-none">
+                    <div class="d-flex justify-between mb-3 px-1">
+                        <span class="text-secondary uppercase small fw-bold">Total</span>
+                        <span id="cart-total-price" class="fw-black text-primary h5">$0.00</span>
+                    </div>
+                    <button id="checkoutBtn" onclick="processCheckout()" class="btn btn-primary w-100 py-3 rounded-pill fw-bold uppercase">Finalizar Pedido</button>
+                </div>
             </div>
-            <div id="cart-footer" class="mt-4 d-none">
-                <button onclick="alert('Pedido Realizado')" class="btn btn-primary w-100 py-3 rounded-pill fw-bold uppercase">Finalizar Pedido</button>
+
+            <!-- Éxito Animado -->
+            <div id="success-message" class="success-animation">
+                <svg class="checkmark-circle" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                <h4 class="fw-black text-white uppercase">¡Pedido Exitoso!</h4>
+                <p class="text-secondary small mt-2">Tu número de orden es <br><span class="text-primary fw-bold" id="orderNumber">#000000</span></p>
+                <button onclick="resetStore()" class="btn btn-outline-light btn-sm mt-4 rounded-pill px-4">Volver a comprar</button>
             </div>
         </div>
     </div>
@@ -268,7 +491,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const apiKey = "";
+        const apiKey = ""; // La API Key se inyecta automáticamente en el entorno
         let cart = [];
 
         async function generateProductImage(prompt, elementId) {
@@ -288,6 +511,7 @@
                 }
             } catch (error) {
                 console.error("Error generating image:", error);
+                imgElement.src = "https://via.placeholder.com/500?text=Error+al+cargar";
             }
         }
 
@@ -299,12 +523,81 @@
 
         function addToCart(name, price) {
             cart.push({ name, price });
-            document.getElementById('cart-count').innerText = cart.length;
+            updateCartUI();
+            
             const toast = document.getElementById('customToast');
             toast.style.display = 'block';
             setTimeout(() => { toast.style.display = 'none'; }, 2000);
         }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            const totalDisplay = document.getElementById('cart-total-price');
+            const countDisplay = document.getElementById('cart-count');
+
+            countDisplay.innerText = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-muted text-center py-5">Tu carrito está vacío</p>';
+                footer.classList.add('d-none');
+            } else {
+                footer.classList.remove('d-none');
+                let total = 0;
+                container.innerHTML = cart.map((item, index) => {
+                    total += item.price;
+                    return `
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 rounded-4" style="background: #1a1a1a;">
+                            <div>
+                                <h6 class="mb-0 text-white fw-bold">${item.name}</h6>
+                                <span class="text-primary small fw-black">$${item.price.toFixed(2)}</span>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="btn btn-sm text-secondary">&times;</button>
+                        </div>
+                    `;
+                }).join('');
+                totalDisplay.innerText = `$${total.toFixed(2)}`;
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function processCheckout() {
+            const btn = document.getElementById('checkoutBtn');
+            const cartContent = document.getElementById('cart-content');
+            const successMsg = document.getElementById('success-message');
+            const orderNum = document.getElementById('orderNumber');
+
+            // Simular carga
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>PROCESANDO...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                orderNum.innerText = '#URB-' + Math.floor(Math.random() * 900000 + 100000);
+                cartContent.classList.add('d-none');
+                successMsg.style.display = 'block';
+                
+                // Limpiar carrito
+                cart = [];
+                document.getElementById('cart-count').innerText = "0";
+            }, 1500);
+        }
+
+        function resetStore() {
+            document.getElementById('cart-content').classList.remove('d-none');
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('checkoutBtn').innerHTML = 'Finalizar Pedido';
+            document.getElementById('checkoutBtn').disabled = false;
+            updateCartUI();
+            
+            // Cerrar offcanvas
+            const offcanvasElement = document.getElementById('cartPanel');
+            const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+            bsOffcanvas.hide();
+        }
     </script>
 </body>
-
 </html>
